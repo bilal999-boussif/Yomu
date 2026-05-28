@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'Morocco',
+    'Algeria',
+    'Tunisia',
+    'Egypt',
+    'Saudi Arabia',
+    'United Arab Emirates',
+    'France',
+    'Spain',
+    'United Kingdom',
+    'USA',
+    'United States',
+    'Canada',
+    'India',
+    'Pakistan',
+    'Brazil',
+    'Mexico',
+    'Germany',
+    'Italy',
+    'Turkey',
+    'Nigeria',
+    'South Africa',
+    'Japan',
+    'South Korea',
+    'Other',
+];

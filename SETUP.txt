@@ -1,0 +1,22 @@
+BMusic — Quick Start
+====================
+
+1. Open terminal in this folder:
+   cd C:\Users\pc\Desktop\PFE
+
+2. Run (that's all you need):
+   php artisan serve
+
+4. Open http://127.0.0.1:8000
+
+Login: demo@bmusic.local / password
+
+Features:
+- Search: type query, press Enter → full results page
+- Mini player at bottom → click to expand full player
+- Explore, Radio, Library, Settings in sidebar
+- Create playlists from sidebar or Library
+- Profile photo upload (stored in storage/app/public/profile_photos/)
+
+Optional (if CSS/JS looks old):
+   npm run build

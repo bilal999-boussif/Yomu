@@ -1,0 +1,817 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --yomu-bg: #070b14;
+        --yomu-panel: #0f172a;
+        --yomu-violet: #8b5cf6;
+        --yomu-cyan: #38bdf8;
+        --yomu-purple: #a78bfa;
+    }
+
+    html,
+    body.yomu-body {
+        background: var(--yomu-bg) !important;
+        color: #e2e8f0;
+        font-family: Figtree, ui-sans-serif, system-ui, sans-serif;
+    }
+}
+
+@layer components {
+    .yomu-bg-glow {
+        @apply pointer-events-none fixed inset-0 -z-10 overflow-hidden;
+    }
+
+    .yomu-bg-glow::before,
+    .yomu-bg-glow::after {
+        content: '';
+        @apply absolute rounded-full blur-3xl opacity-30;
+    }
+
+    .yomu-bg-glow::before {
+        top: -8rem;
+        left: 10%;
+        width: 28rem;
+        height: 28rem;
+        background: #4c1d95;
+    }
+
+    .yomu-bg-glow::after {
+        bottom: -8rem;
+        right: 5%;
+        width: 24rem;
+        height: 24rem;
+        background: #0c4a6e;
+    }
+
+    .yomu-logo {
+        background: linear-gradient(135deg, var(--yomu-violet), var(--yomu-cyan));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .yomu-logo-img {
+        @apply w-12 h-12 sm:w-14 sm:h-14 object-contain inline-block;
+    }
+
+    .yomu-page-loader {
+        @apply fixed inset-0 z-[100] flex items-center justify-center bg-[#070b14]/75 backdrop-blur-sm;
+    }
+
+    .yomu-page-loader-card {
+        @apply flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/95 px-6 py-4 text-sm font-medium text-slate-200 shadow-2xl;
+    }
+
+    html.yomu-is-loading {
+        cursor: wait;
+    }
+
+    .yomu-nav {
+        background: rgba(7, 11, 20, 0.85);
+    }
+
+    .yomu-nav-link {
+        @apply rounded-lg px-3 py-2 text-slate-400 transition hover:bg-white/5 hover:text-white;
+    }
+
+    .yomu-nav-link.is-active {
+        @apply bg-violet-500/15 text-violet-300;
+    }
+
+    .yomu-nav-link--admin {
+        @apply border border-violet-500/30 bg-violet-500/10 text-violet-300 hover:border-violet-400/40 hover:bg-violet-500/20 hover:text-violet-200;
+    }
+
+    .yomu-search {
+        @apply items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2;
+    }
+
+    .yomu-search-input {
+        @apply min-w-0 flex-1 border-0 bg-transparent text-sm text-white outline-none placeholder:text-slate-500;
+    }
+
+    .yomu-search-type {
+        @apply rounded-lg border-0 bg-slate-800/80 px-2 py-1 text-xs text-slate-300 outline-none;
+    }
+
+    .yomu-hero {
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(76, 29, 149, 0.25));
+        border: 1px solid rgba(139, 92, 246, 0.2);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+    }
+
+    .yomu-section-title {
+        @apply text-2xl font-bold tracking-tight text-white;
+    }
+
+    .yomu-grid {
+        @apply grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6;
+    }
+
+    .yomu-manga-card {
+        @apply block transition duration-300;
+    }
+
+    .yomu-manga-cover-wrap {
+        @apply relative aspect-[2/3] overflow-hidden rounded-xl border border-white/5 bg-slate-900 shadow-lg;
+    }
+
+    .yomu-manga-cover {
+        @apply h-full w-full object-cover transition duration-500 group-hover:scale-105;
+    }
+
+    .yomu-manga-hover {
+        @apply absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition group-hover:opacity-100;
+    }
+
+    .yomu-manga-title {
+        @apply mt-2 line-clamp-2 text-sm font-semibold text-white;
+    }
+
+    .yomu-manga-meta {
+        @apply mt-0.5 truncate text-xs text-slate-500;
+    }
+
+    .yomu-manga-card:hover .yomu-manga-cover-wrap {
+        border-color: rgba(139, 92, 246, 0.45);
+        box-shadow: 0 12px 40px rgba(139, 92, 246, 0.2);
+    }
+
+    .yomu-detail-cover {
+        @apply w-full border border-white/10 object-cover;
+    }
+
+    .yomu-tag {
+        @apply rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs text-violet-200;
+    }
+
+    .yomu-chapter-list {
+        @apply divide-y divide-white/5 rounded-xl border border-white/10 bg-slate-900/50;
+    }
+
+    .yomu-chapter-link {
+        @apply flex items-center justify-between gap-4 px-4 py-3 text-sm transition hover:bg-violet-500/10;
+    }
+
+    .yomu-btn {
+        @apply inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition hover:scale-[1.02];
+        background: linear-gradient(135deg, var(--yomu-violet), #6d28d9);
+    }
+
+    .yomu-btn-outline {
+        @apply inline-flex rounded-xl border border-white/15 px-5 py-2.5 text-sm font-medium text-slate-300 transition hover:bg-white/5;
+    }
+
+    .yomu-input {
+        @apply rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-white outline-none transition placeholder:text-slate-500 focus:border-violet-500/50 focus:ring-2 focus:ring-violet-500/20;
+    }
+
+    .yomu-input option,
+    .yomu-input optgroup {
+        background: rgba(15, 23, 42, 0.95);
+        color: #f8fafc;
+    }
+
+    .yomu-input option:checked {
+        background: rgba(99, 102, 241, 0.25);
+        color: #f8fafc;
+    }
+
+    .yomu-auth-card {
+        @apply rounded-2xl border border-white/10 bg-slate-900/80 p-8 backdrop-blur-xl;
+    }
+
+    .yomu-recent-chip {
+        @apply flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3 transition hover:border-violet-500/40;
+    }
+
+    .yomu-reader-page {
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .yomu-reader-toolbar,
+    .yomu-watch-toolbar {
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .yomu-select {
+        @apply rounded-lg border border-white/10 bg-slate-800/90 px-3 py-2 text-sm text-white outline-none focus:border-violet-500/50;
+    }
+
+    .yomu-select option,
+    .yomu-select optgroup {
+        background: rgba(15, 23, 42, 0.95);
+        color: #f8fafc;
+    }
+
+    .yomu-select option:checked {
+        background: rgba(99, 102, 241, 0.25);
+        color: #f8fafc;
+    }
+
+    .yomu-reader-loading.hidden {
+        display: none;
+    }
+
+    .yomu-player-wrap {
+        min-height: 360px;
+        background: #000;
+    }
+
+    .yomu-player-wrap video,
+    .yomu-player-wrap iframe {
+        min-height: 360px;
+    }
+
+    .yomu-empty {
+        border: 1px dashed rgba(139, 92, 246, 0.3);
+        background: rgba(15, 23, 42, 0.5);
+    }
+
+    .yomu-alert {
+        @apply rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-3 text-sm text-cyan-200;
+    }
+
+    .yomu-default-avatar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #f8fafc;
+        background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+        box-shadow: 0 4px 20px rgba(124, 58, 237, 0.35);
+        user-select: none;
+    }
+
+    /* Breeze auth compatibility */
+    .bm-login-field {
+        @apply mb-0 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-white outline-none placeholder:text-slate-500 focus:border-violet-500/50;
+    }
+
+    /* Login password field — same as .bm-login-field, extra padding for toggle */
+    .bm-password-wrap {
+        position: relative;
+        display: block;
+        width: 100%;
+    }
+
+    .bm-password-wrap .bm-login-field {
+        @apply pr-10;
+    }
+
+    .bm-password-toggle {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 5;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        margin: 0;
+        border: none;
+        border-radius: 6px;
+        background: transparent;
+        @apply text-slate-400 transition-colors;
+        cursor: pointer;
+        pointer-events: auto;
+    }
+
+    .bm-password-toggle:hover {
+        @apply text-white;
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    .bm-password-toggle:focus-visible {
+        outline: 2px solid rgb(139 92 246);
+        outline-offset: 1px;
+    }
+
+    .bm-password-toggle[aria-pressed='true'] {
+        @apply text-violet-400;
+    }
+
+    .bm-password-toggle i {
+        font-size: 1.05rem;
+        pointer-events: none;
+    }
+
+    .bm-login-btn-primary {
+        @apply w-full rounded-xl py-2.5 text-sm font-semibold text-white;
+        background: linear-gradient(135deg, var(--yomu-violet), #6d28d9);
+    }
+
+    .bm-login-title {
+        @apply mb-6 text-2xl font-bold;
+    }
+
+    .bm-login-link-muted {
+        @apply mt-6 text-center text-sm text-slate-400;
+    }
+
+    .bm-login-link-muted a {
+        @apply font-medium text-violet-400 hover:text-cyan-400;
+    }
+
+    /* ——— Admin (same Yomu theme) ——— */
+    .yomu-admin-shell {
+        @apply relative mx-auto w-full max-w-[1600px] px-0 md:px-4;
+        min-height: calc(100vh - 4.5rem);
+    }
+
+    .yomu-admin-backdrop {
+        @apply fixed inset-0 z-40 hidden bg-black/60 backdrop-blur-sm;
+    }
+
+    .yomu-admin-shell.pc-nav-open .yomu-admin-backdrop {
+        @apply block lg:hidden;
+    }
+
+    .yomu-admin-sidebar {
+        @apply flex w-[min(280px,88vw)] flex-col border-r border-white/5 bg-[#070b14] shadow-2xl transition-transform duration-300;
+        position: fixed;
+        top: 4.5rem;
+        left: 0;
+        bottom: 0;
+        z-index: 50;
+        height: calc(100vh - 4.5rem);
+        transform: translateX(-100%);
+    }
+
+    .yomu-admin-shell.pc-nav-open .yomu-admin-sidebar {
+        transform: translateX(0);
+    }
+
+    @media (min-width: 1024px) {
+        .yomu-admin-shell {
+            max-width: none;
+            margin-left: 0;
+            padding-left: 260px;
+        }
+
+        .yomu-admin-sidebar {
+            width: 260px;
+            transform: translateX(0);
+            box-shadow: none;
+        }
+
+        .yomu-admin-shell.sidebar-collapsed {
+            padding-left: 0;
+        }
+
+        .yomu-admin-shell.sidebar-collapsed .yomu-admin-sidebar {
+            transform: translateX(-100%) !important;
+            left: -260px !important;
+            box-shadow: none;
+        }
+
+        .yomu-admin-shell.sidebar-collapsed .yomu-admin-main {
+            margin-left: 0;
+            width: 100%;
+        }
+    }
+
+    .yomu-admin-sidebar-brand {
+        @apply shrink-0 border-b border-white/5 p-5;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: #070b14;
+    }
+
+    .yomu-admin-sidebar-logo {
+        @apply inline-flex items-center gap-2 text-lg font-extrabold tracking-tight text-white transition hover:text-violet-300;
+    }
+
+    .yomu-admin-sidebar-nav {
+        @apply flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto overscroll-contain p-3;
+        position: relative;
+        top: 0;
+        z-index: 10;
+    }
+
+    .yomu-admin-badge {
+        @apply rounded-md bg-violet-500/20 px-1.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-violet-300;
+    }
+
+    .yomu-admin-sidebar-email {
+        @apply truncate text-xs text-slate-500;
+    }
+
+    .yomu-admin-sidebar-nav {
+        @apply flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto overscroll-contain p-3;
+    }
+
+    .yomu-admin-sidebar-footer {
+        @apply shrink-0 border-t border-white/5 p-3;
+    }
+
+    .yomu-admin-sidebar .yomu-nav-link {
+        @apply flex w-full items-center gap-3 rounded-lg px-3 py-2.5;
+    }
+
+    .yomu-admin-sidebar .yomu-nav-link.is-active {
+        @apply bg-violet-500/20 text-violet-200 shadow-inner shadow-violet-500/10;
+    }
+
+    .yomu-admin-sidebar .yomu-nav-link--logout {
+        @apply w-full cursor-pointer border-0 bg-transparent text-left;
+    }
+
+    .yomu-admin-main {
+        @apply min-w-0 flex-1 px-4 py-6 md:px-6 lg:py-8;
+    }
+
+    .yomu-page-subtitle {
+        @apply mt-1 text-sm text-slate-400;
+    }
+
+    .yomu-card-panel {
+        @apply rounded-xl border border-white/10 bg-slate-900/50 p-5 shadow-lg backdrop-blur-sm transition duration-300 hover:border-violet-500/20;
+    }
+
+    .yomu-admin-stat-grid {
+        @apply grid gap-4 sm:grid-cols-2 xl:grid-cols-3;
+    }
+
+    .yomu-admin-stat-grid--charts {
+        @apply xl:grid-cols-2;
+    }
+
+    .yomu-admin-stat-grid--charts > * {
+        @apply min-w-0;
+    }
+
+    .yomu-admin-stat-card {
+        @apply flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-900/50 p-5 shadow-lg backdrop-blur-sm transition duration-300 hover:border-violet-500/20;
+    }
+
+    .yomu-admin-stat-label {
+        @apply text-xs font-medium uppercase tracking-wider text-slate-500;
+    }
+
+    .yomu-admin-stat-value {
+        @apply mt-1 text-2xl font-bold text-white;
+    }
+
+    .yomu-admin-stat-icon {
+        @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-violet-500/10 text-xl text-violet-400;
+    }
+
+    .yomu-admin-stat-card--cyan .yomu-admin-stat-icon {
+        @apply border-cyan-500/20 bg-cyan-500/10 text-cyan-400;
+    }
+
+    .yomu-toolbar {
+        @apply mb-6 flex flex-wrap items-center gap-3;
+    }
+
+    .yomu-search-inline {
+        @apply flex min-w-[200px] flex-1 items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2;
+    }
+
+    .yomu-search-inline i {
+        @apply text-slate-500;
+    }
+
+    .yomu-search-inline .yomu-input {
+        @apply min-w-0 flex-1 border-0 bg-transparent p-0 shadow-none focus:ring-0;
+    }
+
+    .yomu-btn-danger {
+        @apply inline-flex items-center justify-center rounded-xl border border-red-500/40 bg-red-500/15 px-4 py-2 text-sm font-semibold text-red-300 transition hover:bg-red-500/25 hover:scale-[1.02];
+    }
+
+    .yomu-btn-icon {
+        @apply inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition hover:border-violet-500/40 hover:bg-violet-500/10 hover:text-white;
+    }
+
+    .yomu-btn-icon--danger {
+        @apply border-red-500/30 bg-red-500/10 text-red-300 hover:border-red-500/50 hover:bg-red-500/20;
+    }
+
+    .yomu-btn-icon--success {
+        @apply border-emerald-500/30 bg-emerald-500/10 text-emerald-300 hover:border-emerald-500/50 hover:bg-emerald-500/20;
+    }
+
+    .yomu-table-wrap {
+        @apply overflow-hidden rounded-xl border border-white/10 bg-slate-900/50 shadow-lg;
+    }
+
+    .yomu-table-scroll {
+        @apply overflow-x-auto;
+    }
+
+    .yomu-table {
+        @apply w-full min-w-[640px] text-left text-sm;
+    }
+
+    .yomu-table thead {
+        @apply border-b border-white/10 bg-white/5 text-xs uppercase tracking-wider text-slate-400;
+    }
+
+    .yomu-table th {
+        @apply px-4 py-3 font-semibold;
+    }
+
+    .yomu-table td {
+        @apply border-b border-white/5 px-4 py-3 text-slate-300;
+    }
+
+    .yomu-table tbody tr {
+        @apply transition hover:bg-violet-500/5;
+    }
+
+    .yomu-table tbody tr:last-child td {
+        @apply border-b-0;
+    }
+
+    .yomu-table tbody tr.is-unread {
+        @apply bg-cyan-500/5;
+    }
+
+    .yomu-badge {
+        @apply inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold;
+    }
+
+    .yomu-badge--active {
+        @apply border border-emerald-500/30 bg-emerald-500/15 text-emerald-300;
+    }
+
+    .yomu-badge--blocked {
+        @apply border border-red-500/30 bg-red-500/15 text-red-300;
+    }
+
+    .yomu-badge--admin {
+        @apply border border-violet-500/30 bg-violet-500/15 text-violet-300;
+    }
+
+    .yomu-badge--user {
+        @apply border border-white/10 bg-white/5 text-slate-400;
+    }
+
+    .yomu-badge--new {
+        @apply border border-cyan-500/30 bg-cyan-500/15 text-cyan-300;
+    }
+
+    /* Feedback star rating — Font Awesome, clickable, no radios */
+    .star-rating-field {
+        position: relative;
+        z-index: 1;
+    }
+
+    .star-rating {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        pointer-events: auto;
+    }
+
+    .star-rating__track {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .star-rating__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        margin: 0;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        cursor: pointer;
+        pointer-events: auto;
+        transition: transform 0.2s ease, background-color 0.2s ease;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .star-rating__btn:hover {
+        transform: scale(1.12);
+        background: rgba(255, 215, 0, 0.08);
+    }
+
+    .star-rating__btn:focus-visible {
+        outline: 2px solid #ffc107;
+        outline-offset: 3px;
+    }
+
+    .star-rating__icon {
+        font-size: 36px;
+        line-height: 1;
+        pointer-events: none;
+        transition: color 0.2s ease, filter 0.2s ease, transform 0.2s ease;
+    }
+
+    .star-rating__btn .fa-regular.star-rating__icon {
+        color: #ccc;
+    }
+
+    .star-rating__btn.is-lit .fa-solid.star-rating__icon,
+    .star-rating__btn.is-lit .star-rating__icon.fa-solid {
+        color: #ffd700;
+        filter: drop-shadow(0 0 4px #daa520) drop-shadow(0 0 10px rgba(255, 193, 7, 0.55));
+    }
+
+    .star-rating__btn:hover .star-rating__icon {
+        color: #ffec80;
+        filter: drop-shadow(0 0 6px #ffd700) drop-shadow(0 0 14px rgba(255, 193, 7, 0.65));
+    }
+
+    .star-rating__btn.is-lit:hover .star-rating__icon.fa-solid {
+        color: #ffe566;
+    }
+
+    .star-rating__score {
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: #ffd700;
+        text-shadow: 0 0 12px rgba(255, 215, 0, 0.35);
+        min-width: 2.75rem;
+    }
+
+    .star-rating__score--empty {
+        color: transparent;
+        text-shadow: none;
+    }
+
+    .yomu-feedback-details summary {
+        list-style: none;
+    }
+
+    .yomu-feedback-details summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .yomu-history-delete {
+        @apply inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-400 transition hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-300 disabled:opacity-50;
+    }
+
+    .yomu-history-item .yomu-chapter-link {
+        @apply border-0 bg-transparent p-0;
+    }
+
+    .yomu-btn--cyan {
+        @apply bg-cyan-600 hover:bg-cyan-500 focus:ring-cyan-500/50;
+    }
+
+    .yomu-btn--sm {
+        @apply px-3 py-1.5 text-xs;
+    }
+
+    .yomu-btn--ghost {
+        @apply border border-white/10 bg-transparent text-slate-300 hover:bg-white/5;
+    }
+
+    .yomu-input--sm {
+        @apply py-1.5 text-xs;
+    }
+
+    .yomu-user-cell {
+        @apply flex items-center gap-3;
+    }
+
+    .yomu-avatar {
+        @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-cyan-600 text-xs font-bold text-white;
+    }
+
+    .yomu-actions {
+        @apply flex flex-wrap items-center justify-end gap-1;
+    }
+
+    .yomu-pagination {
+        @apply mt-6 flex flex-wrap items-center justify-between gap-4 text-sm text-slate-400;
+    }
+
+    .yomu-pagination nav {
+        @apply flex items-center gap-1;
+    }
+
+    .yomu-pagination a,
+    .yomu-pagination span {
+        @apply inline-flex min-w-[2rem] items-center justify-center rounded-lg px-2 py-1.5 transition;
+    }
+
+    .yomu-pagination a {
+        @apply text-slate-400 hover:bg-white/5 hover:text-white;
+    }
+
+    .yomu-pagination span.current {
+        @apply bg-violet-500/20 font-semibold text-violet-300;
+    }
+
+    .yomu-pagination span.disabled {
+        @apply opacity-40;
+    }
+
+    .yomu-bar-chart-scroll {
+        @apply -mx-1 overflow-x-auto pb-1;
+    }
+
+    .yomu-bar-chart {
+        @apply flex items-end gap-2 px-1 pt-4;
+        height: 180px;
+        min-width: min(100%, 100%);
+    }
+
+    .yomu-bar-chart--dense {
+        min-width: 36rem;
+    }
+
+    .yomu-bar-chart--wide {
+        min-width: 48rem;
+        height: 140px;
+    }
+
+    .yomu-bar-chart-item {
+        @apply flex min-w-[2.25rem] flex-1 flex-col items-center justify-end gap-1;
+        height: 100%;
+        max-width: 3rem;
+    }
+
+    .yomu-bar-chart-item--sm {
+        min-width: 1.75rem;
+        max-width: 2.25rem;
+    }
+
+    .yomu-admin-avatar-edit {
+        @apply flex flex-col items-start gap-4 sm:flex-row sm:items-center;
+    }
+
+    .yomu-bar {
+        @apply w-full max-w-[2.5rem] rounded-t-md;
+        min-height: 4px;
+        background: linear-gradient(180deg, var(--yomu-purple), var(--yomu-violet));
+    }
+
+    .yomu-bar--cyan {
+        background: linear-gradient(180deg, #22d3ee, #0891b2);
+    }
+
+    .yomu-bar-label {
+        @apply text-[0.65rem] text-slate-500;
+    }
+
+    .yomu-bar-value {
+        @apply text-[0.7rem] font-semibold text-slate-300;
+    }
+
+    .yomu-rank-list {
+        @apply list-none space-y-0 p-0;
+    }
+
+    .yomu-rank-list li {
+        @apply flex items-center gap-3 border-b border-white/5 py-3 last:border-0;
+    }
+
+    .yomu-rank-num {
+        @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-500/15 text-xs font-bold text-violet-300;
+    }
+
+    .yomu-rank-title {
+        @apply min-w-0 flex-1 truncate text-sm text-white;
+    }
+
+    .yomu-rank-count {
+        @apply text-xs text-slate-500;
+    }
+
+    .yomu-toast-stack {
+        @apply fixed bottom-4 right-4 z-[100] flex max-w-sm flex-col gap-2;
+    }
+
+    .yomu-toast {
+        @apply flex items-start gap-3 rounded-xl border border-white/10 bg-slate-900/95 px-4 py-3 shadow-xl backdrop-blur-xl;
+    }
+
+    .yomu-toast--success {
+        @apply border-emerald-500/30;
+    }
+
+    .yomu-toast--error {
+        @apply border-red-500/30;
+    }
+
+    .yomu-label {
+        @apply mb-1 block text-sm font-medium text-slate-300;
+    }
+
+    .yomu-back-link {
+        @apply mb-4 inline-flex items-center gap-2 text-sm text-violet-400 transition hover:text-cyan-400;
+    }
+
+}
